@@ -1,4 +1,3 @@
-import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -12,7 +11,6 @@ class DatabaseService {
   }
 
   static Future<Database> _initDB() async {
-    databaseFactory = databaseFactoryFfiWeb;
     final path = join(await getDatabasesPath(), 'agenda.db');
     return openDatabase(path, version: 1, onCreate: (db, version) async {
       await db.execute('''
